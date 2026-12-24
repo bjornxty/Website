@@ -54,7 +54,7 @@ void main() {
   gl_Position.xy *= 1.0 + p.w * warp * 0.3;
   gl_PointSize = clamp(28.0 / -v.z, 1.0, 5.0);
   float tw = 0.75 + 0.25 * sin(t * 2.0 + p.x * 17.0);
-  float fade = 1.0 - smoothstep(${P * 0.32}, ${P * 0.5}, length(w.xz));
+  float fade = 1.0 - smoothstep(${P * 0.32}, ${P * 0.5}.0, length(w.xz));
   c = vec4(col, 1) * tw * fade;
 }`;
 
@@ -75,7 +75,7 @@ void main() {
   vec3 v = rot() * w - vec3(0, 0, dist);
   v.xy += q * info.y;
   k = info;
-  fade = 1.0 - smoothstep(${P * 0.32}, ${P * 0.5}, length(w.xz));
+  fade = 1.0 - smoothstep(${P * 0.32}, ${P * 0.5}.0, length(w.xz));
   gl_Position = proj(v);
 }`;
 
